@@ -1,0 +1,45 @@
+---
+import { asset, type AssetKey } from '../data/site';
+
+interface Props {
+  name: AssetKey;
+  alt: string;
+  sizes?: string;
+  priority?: 'high' | 'low';
+  class?: string;
+  imgClass?: string;
+}
+
+const {
+  name,
+  alt,
+  sizes = '100vw',
+  priority = 'low',
+  class: className = '',
+  imgClass = '',
+} = Astro.props;
+
+const entry = asset(name);
+const avifSet = entry.srcset?.avif?.map((v) => `${v.src} ${v.width}w`).join(', ');
+const webpSet = entry.srcset?.webp?.map((v) => `${v.src} ${v.width}w`).join(', ');
+const avifSingle = entry.variants[`${name}.avif`] ? `/assets/${name}.avif` : undefined;
+const eager = priority === 'high';
+---
+
+<picture class={className} data-asset={name}>
+  {avifSet && <source type="image/avif" srcset={avifSet} sizes={sizes} />}
+  {!avifSet && avifSingle && <source type="image/avif" srcset={avifSingle} />}
+  {webpSet && <source type="image/webp" srcset={webpSet} sizes={sizes} />}
+  <img
+    src={entry.fallback}
+    srcset={webpSet}
+    sizes={webpSet ? sizes : undefined}
+    alt={alt}
+    width={entry.width}
+    height={entry.height}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : 'low'}
+    decoding="async"
+    class={imgClass}
+  />
+</picture>

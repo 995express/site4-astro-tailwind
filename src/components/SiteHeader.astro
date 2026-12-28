@@ -1,0 +1,48 @@
+---
+import AssetPicture from './AssetPicture.astro';
+import { navItems } from '../data/site';
+---
+
+<header class="dark relative z-30 bg-void text-fg">
+  <div class="shell flex h-20 items-center justify-between gap-6">
+    <a href="#" aria-disabled="true" class="inline-flex shrink-0 cursor-not-allowed items-center" aria-label="Star Magic Healing — home (inactive)">
+      <AssetPicture name="brand-logo-compact" alt="Star Magic Healing" class="w-44 sm:w-52" imgClass="h-auto w-full" sizes="208px" />
+    </a>
+
+    <nav aria-label="Primary" class="hidden items-center gap-7 lg:flex">
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          aria-disabled="true"
+          class="cursor-not-allowed text-xs font-medium uppercase tracking-[0.18em] text-fg/80 transition-colors hover:text-accent"
+        >{item.label}</a>
+      ))}
+    </nav>
+
+    <div class="hidden items-center gap-4 lg:flex">
+      <a href="#" aria-disabled="true" class="cursor-not-allowed text-xs font-medium text-muted hover:text-fg">Sign In</a>
+      <a href="#" aria-disabled="true" class="btn btn-outline !min-h-10 !px-4 cursor-not-allowed text-xs">Sign Up</a>
+    </div>
+
+    <details class="relative lg:hidden">
+      <summary class="flex size-11 cursor-pointer list-none items-center justify-center rounded-panel border border-line text-fg [&::-webkit-details-marker]:hidden" aria-label="Open navigation menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </summary>
+      <nav aria-label="Mobile" class="absolute right-0 top-[calc(100%+0.75rem)] w-64 rounded-panel border border-line bg-surface p-5 shadow-panel">
+        <ul class="space-y-4">
+          {navItems.map((item) => (
+            <li>
+              <a href={item.href} aria-disabled="true" class="block cursor-not-allowed text-sm font-medium uppercase tracking-[0.14em] text-fg hover:text-accent">{item.label}</a>
+            </li>
+          ))}
+        </ul>
+        <div class="mt-6 flex items-center gap-4 border-t border-line pt-4 text-xs">
+          <a href="#" aria-disabled="true" class="cursor-not-allowed text-muted">Sign In</a>
+          <a href="#" aria-disabled="true" class="cursor-not-allowed font-semibold text-accent">Sign Up</a>
+        </div>
+      </nav>
+    </details>
+  </div>
+</header>

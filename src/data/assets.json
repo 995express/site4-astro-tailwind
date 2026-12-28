@@ -1,0 +1,547 @@
+{
+  "press-ap-news": {
+    "width": 94,
+    "height": 70,
+    "variants": {
+      "press-ap-news.webp": 1060
+    },
+    "fallback": "/assets/press-ap-news.webp"
+  },
+  "portrait-ambar-biswas-1": {
+    "width": 82,
+    "height": 82,
+    "variants": {
+      "portrait-ambar-biswas-1.webp": 2596
+    },
+    "fallback": "/assets/portrait-ambar-biswas-1.webp"
+  },
+  "portrait-chipo": {
+    "width": 82,
+    "height": 82,
+    "variants": {
+      "portrait-chipo.webp": 2654
+    },
+    "fallback": "/assets/portrait-chipo.webp"
+  },
+  "portrait-claudia-wilson": {
+    "width": 82,
+    "height": 82,
+    "variants": {
+      "portrait-claudia-wilson.webp": 2894
+    },
+    "fallback": "/assets/portrait-claudia-wilson.webp"
+  },
+  "press-daily-mirror": {
+    "width": 200,
+    "height": 70,
+    "variants": {
+      "press-daily-mirror.webp": 3964
+    },
+    "fallback": "/assets/press-daily-mirror.webp"
+  },
+  "portrait-dave-trilles": {
+    "width": 82,
+    "height": 82,
+    "variants": {
+      "portrait-dave-trilles.webp": 2652
+    },
+    "fallback": "/assets/portrait-dave-trilles.webp"
+  },
+  "jerry-portrait": {
+    "width": 600,
+    "height": 391,
+    "variants": {
+      "jerry-portrait.avif": 10869,
+      "jerry-portrait.webp": 7120
+    },
+    "fallback": "/assets/jerry-portrait.webp"
+  },
+  "pillar-training": {
+    "width": 500,
+    "height": 500,
+    "variants": {
+      "pillar-training.avif": 25753,
+      "pillar-training.webp": 19382
+    },
+    "fallback": "/assets/pillar-training.webp"
+  },
+  "press-gq": {
+    "width": 200,
+    "height": 70,
+    "variants": {
+      "press-gq.webp": 1212
+    },
+    "fallback": "/assets/press-gq.webp"
+  },
+  "press-grit-daily": {
+    "width": 200,
+    "height": 70,
+    "variants": {
+      "press-grit-daily.webp": 3880
+    },
+    "fallback": "/assets/press-grit-daily.webp"
+  },
+  "press-gaia": {
+    "width": 200,
+    "height": 70,
+    "variants": {
+      "press-gaia.webp": 3576
+    },
+    "fallback": "/assets/press-gaia.webp"
+  },
+  "pillar-infinity": {
+    "width": 500,
+    "height": 500,
+    "variants": {
+      "pillar-infinity.avif": 18392,
+      "pillar-infinity.webp": 13668
+    },
+    "fallback": "/assets/pillar-infinity.webp"
+  },
+  "portrait-kathryn": {
+    "width": 82,
+    "height": 82,
+    "variants": {
+      "portrait-kathryn.webp": 1828
+    },
+    "fallback": "/assets/portrait-kathryn.webp"
+  },
+  "press-la-tribune": {
+    "width": 200,
+    "height": 70,
+    "variants": {
+      "press-la-tribune.webp": 2638
+    },
+    "fallback": "/assets/press-la-tribune.webp"
+  },
+  "portrait-lauren": {
+    "width": 82,
+    "height": 82,
+    "variants": {
+      "portrait-lauren.webp": 2416
+    },
+    "fallback": "/assets/portrait-lauren.webp"
+  },
+  "pillar-events": {
+    "width": 500,
+    "height": 500,
+    "variants": {
+      "pillar-events.avif": 30971,
+      "pillar-events.webp": 22720
+    },
+    "fallback": "/assets/pillar-events.webp"
+  },
+  "portrait-marianne-craclunescu": {
+    "width": 82,
+    "height": 82,
+    "variants": {
+      "portrait-marianne-craclunescu.webp": 1918
+    },
+    "fallback": "/assets/portrait-marianne-craclunescu.webp"
+  },
+  "portrait-mary-derosa": {
+    "width": 82,
+    "height": 82,
+    "variants": {
+      "portrait-mary-derosa.webp": 1538
+    },
+    "fallback": "/assets/portrait-mary-derosa.webp"
+  },
+  "portrait-nada-haarb": {
+    "width": 82,
+    "height": 82,
+    "variants": {
+      "portrait-nada-haarb.webp": 2474
+    },
+    "fallback": "/assets/portrait-nada-haarb.webp"
+  },
+  "brand-logo": {
+    "width": 400,
+    "height": 119,
+    "variants": {
+      "brand-logo.webp": 6972
+    },
+    "fallback": "/assets/brand-logo.webp"
+  },
+  "portrait-wendy": {
+    "width": 82,
+    "height": 82,
+    "variants": {
+      "portrait-wendy.webp": 2814
+    },
+    "fallback": "/assets/portrait-wendy.webp"
+  },
+  "portrait-alina": {
+    "width": 82,
+    "height": 82,
+    "variants": {
+      "portrait-alina.webp": 1760
+    },
+    "fallback": "/assets/portrait-alina.webp"
+  },
+  "hero-business": {
+    "width": 1222,
+    "height": 684,
+    "variants": {
+      "hero-business-640.avif": 48896,
+      "hero-business-640.webp": 54064,
+      "hero-business-960.avif": 48896,
+      "hero-business-960.webp": 54064,
+      "hero-business-960.jpg": 83756
+    },
+    "srcset": {
+      "avif": [
+        {
+          "src": "/assets/hero-business-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/assets/hero-business-960.avif",
+          "width": 960
+        }
+      ],
+      "webp": [
+        {
+          "src": "/assets/hero-business-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/assets/hero-business-960.webp",
+          "width": 960
+        }
+      ]
+    },
+    "fallback": "/assets/hero-business-960.jpg"
+  },
+  "favicon": {
+    "width": 192,
+    "height": 192,
+    "variants": {
+      "favicon.avif": 4767,
+      "favicon.webp": 3566
+    },
+    "fallback": "/assets/favicon.webp"
+  },
+  "press-disrupt": {
+    "width": 200,
+    "height": 70,
+    "variants": {
+      "press-disrupt.webp": 2634
+    },
+    "fallback": "/assets/press-disrupt.webp"
+  },
+  "jerry-signature": {
+    "width": 160,
+    "height": 56,
+    "variants": {
+      "jerry-signature.webp": 3490
+    },
+    "fallback": "/assets/jerry-signature.webp"
+  },
+  "hero-earth": {
+    "width": 1643,
+    "height": 768,
+    "variants": {
+      "hero-earth-640.avif": 26115,
+      "hero-earth-640.webp": 30470,
+      "hero-earth-960.avif": 26115,
+      "hero-earth-960.webp": 30470,
+      "hero-earth-1280.avif": 26115,
+      "hero-earth-1280.webp": 30470,
+      "hero-earth-960.jpg": 48912
+    },
+    "srcset": {
+      "avif": [
+        {
+          "src": "/assets/hero-earth-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/assets/hero-earth-960.avif",
+          "width": 960
+        },
+        {
+          "src": "/assets/hero-earth-1280.avif",
+          "width": 1280
+        }
+      ],
+      "webp": [
+        {
+          "src": "/assets/hero-earth-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/assets/hero-earth-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/assets/hero-earth-1280.webp",
+          "width": 1280
+        }
+      ]
+    },
+    "fallback": "/assets/hero-earth-960.jpg"
+  },
+  "hero-events": {
+    "width": 1222,
+    "height": 684,
+    "variants": {
+      "hero-events-640.avif": 64875,
+      "hero-events-640.webp": 81378,
+      "hero-events-960.avif": 64875,
+      "hero-events-960.webp": 81378,
+      "hero-events-960.jpg": 123070
+    },
+    "srcset": {
+      "avif": [
+        {
+          "src": "/assets/hero-events-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/assets/hero-events-960.avif",
+          "width": 960
+        }
+      ],
+      "webp": [
+        {
+          "src": "/assets/hero-events-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/assets/hero-events-960.webp",
+          "width": 960
+        }
+      ]
+    },
+    "fallback": "/assets/hero-events-960.jpg"
+  },
+  "press-forbes": {
+    "width": 200,
+    "height": 70,
+    "variants": {
+      "press-forbes.webp": 2846
+    },
+    "fallback": "/assets/press-forbes.webp"
+  },
+  "press-fox-interviewer": {
+    "width": 200,
+    "height": 70,
+    "variants": {
+      "press-fox-interviewer.webp": 3992
+    },
+    "fallback": "/assets/press-fox-interviewer.webp"
+  },
+  "hero-healing": {
+    "width": 2009,
+    "height": 783,
+    "variants": {
+      "hero-healing-640.avif": 65178,
+      "hero-healing-640.webp": 68772,
+      "hero-healing-960.avif": 65178,
+      "hero-healing-960.webp": 68772,
+      "hero-healing-1280.avif": 65178,
+      "hero-healing-1280.webp": 68772,
+      "hero-healing-960.jpg": 125988
+    },
+    "srcset": {
+      "avif": [
+        {
+          "src": "/assets/hero-healing-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/assets/hero-healing-960.avif",
+          "width": 960
+        },
+        {
+          "src": "/assets/hero-healing-1280.avif",
+          "width": 1280
+        }
+      ],
+      "webp": [
+        {
+          "src": "/assets/hero-healing-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/assets/hero-healing-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/assets/hero-healing-1280.webp",
+          "width": 1280
+        }
+      ]
+    },
+    "fallback": "/assets/hero-healing-960.jpg"
+  },
+  "hero-infinity": {
+    "width": 1222,
+    "height": 684,
+    "variants": {
+      "hero-infinity-640.avif": 35070,
+      "hero-infinity-640.webp": 40948,
+      "hero-infinity-960.avif": 35070,
+      "hero-infinity-960.webp": 40948,
+      "hero-infinity-960.jpg": 72805
+    },
+    "srcset": {
+      "avif": [
+        {
+          "src": "/assets/hero-infinity-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/assets/hero-infinity-960.avif",
+          "width": 960
+        }
+      ],
+      "webp": [
+        {
+          "src": "/assets/hero-infinity-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/assets/hero-infinity-960.webp",
+          "width": 960
+        }
+      ]
+    },
+    "fallback": "/assets/hero-infinity-960.jpg"
+  },
+  "portrait-joe-manili": {
+    "width": 82,
+    "height": 82,
+    "variants": {
+      "portrait-joe-manili.webp": 2134
+    },
+    "fallback": "/assets/portrait-joe-manili.webp"
+  },
+  "portrait-libby": {
+    "width": 82,
+    "height": 82,
+    "variants": {
+      "portrait-libby.webp": 1844
+    },
+    "fallback": "/assets/portrait-libby.webp"
+  },
+  "press-msn": {
+    "width": 200,
+    "height": 70,
+    "variants": {
+      "press-msn.webp": 2100
+    },
+    "fallback": "/assets/press-msn.webp"
+  },
+  "hero-prism": {
+    "width": 1352,
+    "height": 670,
+    "variants": {
+      "hero-prism-640.avif": 33410,
+      "hero-prism-640.webp": 38046,
+      "hero-prism-960.avif": 33410,
+      "hero-prism-960.webp": 38046,
+      "hero-prism-1280.avif": 33410,
+      "hero-prism-1280.webp": 38046,
+      "hero-prism-960.jpg": 56204
+    },
+    "srcset": {
+      "avif": [
+        {
+          "src": "/assets/hero-prism-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/assets/hero-prism-960.avif",
+          "width": 960
+        },
+        {
+          "src": "/assets/hero-prism-1280.avif",
+          "width": 1280
+        }
+      ],
+      "webp": [
+        {
+          "src": "/assets/hero-prism-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/assets/hero-prism-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/assets/hero-prism-1280.webp",
+          "width": 1280
+        }
+      ]
+    },
+    "fallback": "/assets/hero-prism-960.jpg"
+  },
+  "brand-logo-compact": {
+    "width": 356,
+    "height": 107,
+    "variants": {
+      "brand-logo-compact.webp": 12884
+    },
+    "fallback": "/assets/brand-logo-compact.webp"
+  },
+  "press-soul-and-spirit": {
+    "width": 200,
+    "height": 70,
+    "variants": {
+      "press-soul-and-spirit.webp": 3620
+    },
+    "fallback": "/assets/press-soul-and-spirit.webp"
+  },
+  "portrait-sue": {
+    "width": 82,
+    "height": 82,
+    "variants": {
+      "portrait-sue.webp": 1768
+    },
+    "fallback": "/assets/portrait-sue.webp"
+  },
+  "press-the-washington-times-logo": {
+    "width": 400,
+    "height": 44,
+    "variants": {
+      "press-the-washington-times-logo.webp": 6236
+    },
+    "fallback": "/assets/press-the-washington-times-logo.webp"
+  },
+  "hero-training": {
+    "width": 1222,
+    "height": 684,
+    "variants": {
+      "hero-training-640.avif": 79203,
+      "hero-training-640.webp": 103132,
+      "hero-training-960.avif": 79203,
+      "hero-training-960.webp": 103132,
+      "hero-training-960.jpg": 142775
+    },
+    "srcset": {
+      "avif": [
+        {
+          "src": "/assets/hero-training-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/assets/hero-training-960.avif",
+          "width": 960
+        }
+      ],
+      "webp": [
+        {
+          "src": "/assets/hero-training-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/assets/hero-training-960.webp",
+          "width": 960
+        }
+      ]
+    },
+    "fallback": "/assets/hero-training-960.jpg"
+  }
+}

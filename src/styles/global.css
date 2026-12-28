@@ -1,0 +1,141 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+/* Class-based dark sections: semantic tokens flip, utilities stay identical. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Tailwind v4 bridges: utilities reference semantic/component tokens,
+   so no component ever hardcodes a color, size, or radius. */
+@theme inline {
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-playfair);
+
+  --color-bg: var(--surface-bg);
+  --color-fg: var(--surface-fg);
+  --color-card: var(--surface-card);
+  --color-raised: var(--surface-raised);
+  --color-muted: var(--surface-muted);
+  --color-line: var(--surface-line);
+  --color-accent: var(--accent-text);
+  --color-gold: var(--primitive-color-gold);
+  --color-gold-deep: var(--primitive-color-gold-deep);
+  --color-void: var(--primitive-color-void);
+  --color-navy: var(--primitive-color-navy);
+  --color-cream: var(--primitive-color-cream);
+
+  --text-display: var(--primitive-fontSize-display);
+  --text-h2: var(--primitive-fontSize-h2);
+  --text-h3: var(--primitive-fontSize-h3);
+  --text-label: var(--primitive-fontSize-label);
+
+  --spacing-shell: var(--spacing-gutter);
+  --spacing-band: var(--spacing-section);
+  --radius-panel: var(--radius-card);
+  --shadow-panel: var(--shadow-card);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
+  }
+
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-gold focus:text-void focus:rounded;
+  }
+
+  body {
+    @apply bg-bg font-sans text-fg antialiased;
+    touch-action: manipulation;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: var(--focus-width) solid var(--accent-ring);
+    outline-offset: var(--focus-offset);
+  }
+
+  .dark {
+    --button-bg: var(--primitive-color-gold);
+    --button-fg: var(--primitive-color-void);
+    --button-hover-bg: var(--primitive-color-gold-deep);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Shared layout shell and typographic label — repeated on every section. */
+  .shell {
+    @apply mx-auto w-full max-w-[var(--spacing-page)] px-shell;
+  }
+
+  .eyebrow {
+    @apply text-label font-semibold uppercase tracking-[0.26em] text-accent;
+  }
+
+  /* Button tokens (Layer 3) drive all button variants. */
+  .btn {
+    @apply inline-flex min-h-[var(--button-min-height)] items-center justify-center
+           gap-2 px-[var(--button-padding-x)] rounded-[var(--button-radius)]
+           text-sm font-semibold tracking-wide transition-colors
+           cursor-pointer select-none;
+    transition-duration: var(--primitive-duration-normal);
+  }
+
+  .btn-primary {
+    background-color: var(--button-bg);
+    color: var(--button-fg);
+  }
+
+  .btn-primary:hover {
+    background-color: var(--button-hover-bg);
+  }
+
+  .btn-accent {
+    background-color: var(--button-accent-bg);
+    color: var(--button-accent-fg);
+  }
+
+  .btn-accent:hover {
+    background-color: var(--button-accent-hover-bg);
+  }
+
+  .btn-outline {
+    @apply border border-line bg-transparent text-fg;
+  }
+
+  .btn-outline:hover {
+    background-color: var(--surface-raised);
+  }
+
+  /* Interactive hero path selector states. */
+  .path-pill {
+    background-color: var(--path-bg);
+    @apply rounded-full border border-[var(--path-border)] px-4 py-2
+           text-xs font-medium tracking-wide text-fg/85
+           transition-colors cursor-pointer;
+    transition-duration: var(--primitive-duration-fast);
+  }
+
+  .path-pill[aria-pressed='true'] {
+    background-color: var(--primitive-color-gold) !important;
+    border-color: var(--primitive-color-gold-deep) !important;
+    color: var(--primitive-color-void) !important;
+  }
+}

@@ -1,0 +1,250 @@
+---
+import AssetPicture from './AssetPicture.astro';
+import { asset, heroPaths } from '../data/site';
+
+const initial = heroPaths[0];
+const payload = heroPaths.map((p) => {
+  const a = asset(p.image);
+  return {
+    id: p.id,
+    kicker: p.kicker,
+    headline: p.headline,
+    emphasis: p.emphasis,
+    body: p.body,
+    alt: p.imageAlt,
+    cta: p.cta,
+    width: a.width,
+    height: a.height,
+    fallback: a.fallback,
+    avif: a.srcset?.avif?.map((v) => `${v.src} ${v.width}w`).join(', ') ?? '',
+    webp: a.srcset?.webp?.map((v) => `${v.src} ${v.width}w`).join(', ') ?? '',
+  };
+});
+---
+
+<section class="dark relative isolate overflow-hidden bg-void text-fg" aria-labelledby="hero-headline">
+  <!-- LCP hero photograph: single high-priority asset on the page. -->
+  <div id="hero-photo" class="pointer-events-none absolute inset-0 -z-20 transition-opacity duration-300">
+    <AssetPicture
+      name={initial.image}
+      alt={initial.imageAlt}
+      priority="high"
+      sizes="100vw"
+      class="block h-full w-full"
+      imgClass="size-full object-cover object-center"
+    />
+  </div>
+
+  <!-- Composed contrast wash keeps editorial copy legible over every path photo. -->
+  <div class="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-void via-void/80 to-void/20"></div>
+  <div class="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-void via-transparent to-void/40"></div>
+
+  <!-- 2,178 deterministic light points in Krystal Flower of Life geometry. -->
+  <canvas id="flower-canvas" aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 size-full"></canvas>
+
+  <div class="shell relative flex min-h-[min(860px,92svh)] flex-col justify-between pb-10 pt-16 sm:pt-24">
+    <div class="max-w-2xl">
+      <p id="hero-kicker" class="eyebrow !text-gold">{initial.kicker}</p>
+      <h1 id="hero-headline" class="mt-6 font-display text-display font-medium leading-[1.06] tracking-[-0.02em] text-balance">
+        <span id="hero-headline-main">{initial.headline}</span>
+        <em id="hero-emphasis" class="block italic text-gold">{initial.emphasis}</em>
+      </h1>
+      <p id="hero-body" class="mt-7 max-w-xl text-base leading-relaxed text-fg/80 sm:text-lg">
+        {initial.body}
+      </p>
+      <div class="mt-10 flex flex-wrap items-center gap-4">
+        <a href="#" aria-disabled="true" id="hero-cta" class="btn btn-accent cursor-not-allowed shadow-glow">
+          {initial.cta}
+        </a>
+        <a href="#" aria-disabled="true" class="cursor-not-allowed text-sm font-medium text-fg/75 underline decoration-gold/50 underline-offset-8 hover:text-gold">
+          Explore Star Magic
+        </a>
+      </div>
+    </div>
+
+    <!-- Interactive 5-path rail + light count (in-page only; no navigation). -->
+    <div class="mt-16 border-t border-line pt-6">
+      <div class="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+        <div class="flex flex-col lg:flex-row gap-3 lg:items-center lg:justify-between w-full lg:w-auto" role="group" aria-label="Choose a Star Magic path">
+          {heroPaths.map((path, i) => (
+            <button
+              type="button"
+              class="path-pill w-full lg:w-auto text-center lg:text-left"
+              data-path={path.id}
+              aria-pressed={i === 0 ? 'true' : 'false'}
+            >
+              <span class="mr-2 font-mono text-[0.625rem] text-gold/70">0{i + 1}</span>{path.label}
+            </button>
+          ))}
+        </div>
+        <p class="flex items-center gap-2 text-xs tracking-wide text-muted" aria-live="polite">
+          <span class="inline-block size-1.5 rounded-full bg-gold" aria-hidden="true"></span>
+          2,178 lights gather into the Krystal Flower of Life
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script type="application/json" id="hero-data" set:html={JSON.stringify(payload)} />
+</section>
+
+<script>
+  const data = JSON.parse(document.getElementById('hero-data')?.textContent ?? '[]');
+  const photo = document.getElementById('hero-photo');
+  const picture = photo?.querySelector('picture');
+  const sources = Array.from(photo?.querySelectorAll('source') ?? []);
+  const img = photo?.querySelector('img');
+  const kicker = document.getElementById('hero-kicker');
+  const main = document.getElementById('hero-headline-main');
+  const emphasis = document.getElementById('hero-emphasis');
+  const body = document.getElementById('hero-body');
+  const cta = document.getElementById('hero-cta');
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-path]'));
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const params = new URLSearchParams(window.location.search);
+  const initialPath = params.get('path');
+
+  function selectPath(id: string, push = true) {
+    const p = data.find((item: { id: string }) => item.id === id);
+    if (!p || !picture || !img) return;
+
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.path === id)));
+    const avif = sources.find((s) => s.type === 'image/avif');
+    const webp = sources.find((s) => s.type === 'image/webp');
+    if (avif && p.avif) avif.srcset = p.avif;
+    if (webp && p.webp) webp.srcset = p.webp;
+    img.srcset = p.webp || '';
+    img.src = p.fallback;
+    img.width = p.width;
+    img.height = p.height;
+    img.alt = p.alt;
+
+    if (kicker) kicker.textContent = p.kicker;
+    if (main) main.textContent = p.headline;
+    if (emphasis) emphasis.textContent = p.emphasis;
+    if (body) body.textContent = p.body;
+    if (cta) cta.textContent = p.cta;
+
+    if (push) history.pushState(null, '', `?path=${id}`);
+
+    if (photo && !reduceMotion.matches) {
+      photo.style.opacity = '0.35';
+      requestAnimationFrame(() => { photo.style.opacity = '1'; });
+    }
+  }
+
+  // Honor deep-linked path on load, else default to first path
+  if (initialPath && data.some((d: { id: string }) => d.id === initialPath)) {
+    selectPath(initialPath, false);
+  } else if (data.length > 0) {
+    selectPath(data[0].id, false);
+  }
+
+  buttons.forEach((b) => b.addEventListener('click', () => selectPath(b.dataset.path ?? '')));
+
+  // Deterministic Krystal Flower of Life: 2,178 light points on 19 overlapping circles.
+  const canvas = document.getElementById('flower-canvas') as HTMLCanvasElement | null;
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    const POINTS = 2178;
+    const CIRCLES: Array<[number, number]> = [[0, 0]];
+    for (let i = 0; i < 6; i++) {
+      const a = (i * Math.PI) / 3;
+      CIRCLES.push([Math.cos(a), Math.sin(a)]);
+    }
+    for (let i = 0; i < 12; i++) {
+      const a = (i * Math.PI) / 6;
+      const r = i % 2 === 0 ? Math.sqrt(3) : 1;
+      CIRCLES.push([Math.cos(a) * r, Math.sin(a) * r]);
+    }
+
+    // Seeded PRNG — identical light field on every load, no layout randomness.
+    let seed = 2178;
+    const rand = () => {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+
+    const stars = Array.from({ length: POINTS }, (_, i) => {
+      const c = CIRCLES[i % CIRCLES.length];
+      const angle = rand() * Math.PI * 2;
+      const jitter = (rand() - 0.5) * 0.04;
+      const radius = 0.52 + jitter;
+      return {
+        x: c[0] + Math.cos(angle) * radius,
+        y: c[1] + Math.sin(angle) * radius,
+        size: 0.5 + rand() * 1.3,
+        phase: rand() * Math.PI * 2,
+        drift: 0.4 + rand() * 0.9,
+        gold: rand() > 0.72,
+      };
+    });
+
+    // Read particle colors from the design tokens — no hardcoded RGB here.
+    const styles = getComputedStyle(document.documentElement);
+    const hexToRgb = (hex: string) => {
+      const v = hex.trim().replace('#', '');
+      return `${parseInt(v.slice(0, 2), 16)}, ${parseInt(v.slice(2, 4), 16)}, ${parseInt(v.slice(4, 6), 16)}`;
+    };
+    const goldRgb = hexToRgb(styles.getPropertyValue('--primitive-color-gold'));
+    const lightRgb = hexToRgb(styles.getPropertyValue('--primitive-color-starlight'));
+
+    let w = 0;
+    let h = 0;
+    let px = 0;
+    let py = 0;
+    let tx = 0;
+    let ty = 0;
+    let frame = 0;
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = canvas!.clientWidth;
+      h = canvas!.clientHeight;
+      canvas!.width = Math.floor(w * dpr);
+      canvas!.height = Math.floor(h * dpr);
+      ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
+      draw(0);
+    }
+
+    function draw(time: number) {
+      if (!ctx) return;
+      ctx.clearRect(0, 0, w, h);
+      const scale = Math.min(w, h) * 0.29;
+      const cx = w * 0.66 + px;
+      const cy = h * 0.42 + py;
+      const reduced = reduceMotion.matches;
+      px += (tx - px) * 0.04;
+      py += (ty - py) * 0.04;
+
+      for (const s of stars) {
+        const pulse = reduced ? 0.78 : 0.58 + 0.42 * Math.sin(time * 0.0008 * s.drift + s.phase);
+        const alpha = Math.max(0.12, pulse * 0.72);
+        ctx.fillStyle = s.gold
+          ? `rgba(${goldRgb}, ${alpha.toFixed(3)})`
+          : `rgba(${lightRgb}, ${(alpha * 0.75).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(cx + s.x * scale, cy + s.y * scale, s.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function tick(time: number) {
+      if (!reduceMotion.matches && !document.hidden) draw(time);
+      frame = requestAnimationFrame(tick);
+    }
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (reduceMotion.matches) return;
+      const rect = canvas.getBoundingClientRect();
+      tx = ((e.clientX - rect.left) / rect.width - 0.5) * -22;
+      ty = ((e.clientY - rect.top) / rect.height - 0.5) * -16;
+    });
+
+    window.addEventListener('resize', resize, { passive: true });
+    reduceMotion.addEventListener('change', () => { if (reduceMotion.matches) draw(0); });
+    resize();
+    if (!reduceMotion.matches) frame = requestAnimationFrame(tick);
+    else cancelAnimationFrame(frame);
+  }
+</script>

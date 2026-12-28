@@ -1,0 +1,29 @@
+---
+const stats = [
+  { value: '11,000+', label: 'Facilitators worldwide' },
+  { value: '85+', label: 'Countries touched daily' },
+  { value: 'A few minutes', label: 'A day to begin' },
+] as const;
+---
+
+<section class="border-b border-line bg-bg py-band text-fg" aria-labelledby="technology-heading">
+  <div class="shell grid gap-12 lg:grid-cols-12 lg:items-end">
+    <div class="lg:col-span-7">
+      <p class="eyebrow">A Technology For Life</p>
+      <h2 id="technology-heading" class="mt-5 font-display text-h2 font-medium leading-[1.15] text-balance">
+        Not another modality. The <em class="italic text-accent">frequency beneath</em> everything.
+      </h2>
+      <p class="mt-6 max-w-2xl text-base leading-relaxed text-muted">
+        Star Magic Healing helps you release emotional heaviness, calm your nervous system and reconnect with the clear, powerful, sovereign you that the noise of the world tried to bury. Wherever there are people, it works — because it works with the frequency beneath everything.
+      </p>
+    </div>
+    <dl class="grid grid-cols-1 gap-6 border-t border-line pt-8 sm:grid-cols-3 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+      {stats.map((s) => (
+        <div>
+          <dt class="order-2 mt-2 text-xs tracking-wide text-muted">{s.label}</dt>
+          <dd class="order-1 font-display text-3xl font-medium text-fg sm:text-4xl">{s.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>

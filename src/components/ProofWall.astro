@@ -1,0 +1,116 @@
+---
+import AssetPicture from './AssetPicture.astro';
+import { pressLogos, proofFilters, proofStories } from '../data/site';
+---
+
+<section class="border-t border-line bg-raised py-band text-fg" aria-labelledby="proof-heading">
+  <div class="shell">
+    <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+      <div class="max-w-2xl">
+        <p class="eyebrow">What People Experience</p>
+        <h2 id="proof-heading" class="mt-5 font-display text-h2 font-medium leading-[1.15] text-balance">
+          Proof in their own <em class="italic text-accent">words.</em>
+        </h2>
+        <p class="mt-5 text-base leading-relaxed text-muted">
+          Specific outcomes, not vague promises — grouped by what brought people here in the first place.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Filter experiences by outcome">
+        {proofFilters.map((f, i) => (
+          <button
+            type="button"
+            class="path-pill border border-line bg-card text-fg/80"
+            data-filter={f.id}
+            aria-pressed={i === 0 ? 'true' : 'false'}
+          >{f.label}</button>
+        ))}
+      </div>
+    </div>
+
+    <p id="proof-count" class="mt-6 text-label uppercase tracking-[0.18em] text-muted" aria-live="polite">
+      Showing {proofStories.length} experiences
+    </p>
+
+    <div id="proof-grid" class="mt-6 grid gap-5 md:grid-cols-2">
+      {proofStories.map((story) => (
+        <article
+          class="flex flex-col justify-between rounded-panel border border-line bg-card p-7 shadow-panel"
+          data-category={story.category}
+        >
+          <div>
+            <div class="flex items-center gap-3">
+              <AssetPicture
+                name={story.portrait}
+                alt={`Portrait of ${story.name}`}
+                sizes="64px"
+                class="size-12 shrink-0 overflow-hidden rounded-full bg-raised"
+                imgClass="size-full object-cover"
+              />
+              <div>
+                <p class="text-sm font-semibold">{story.name}</p>
+                <p class="text-label tracking-wide text-muted">{story.role}</p>
+              </div>
+              <span class="ml-auto rounded-full border border-line px-3 py-1 text-label uppercase tracking-[0.14em] text-accent">
+                {story.tag}
+              </span>
+            </div>
+            <blockquote class="mt-6 font-display text-lg italic leading-relaxed text-fg/90">
+              “{story.quote}”
+            </blockquote>
+          </div>
+          <p class="mt-6 border-t border-line pt-4 text-xs font-medium tracking-wide text-muted">
+            {story.anchor}
+          </p>
+        </article>
+      ))}
+    </div>
+
+    <!-- Featured On: static, calm press grid (no auto-rotation, no motion). -->
+    <div class="mt-20 border-t border-line pt-10">
+      <p class="eyebrow">Featured On Global Platforms</p>
+      <ul class="mt-8 grid grid-cols-2 items-center gap-x-8 gap-y-6 sm:grid-cols-3 lg:grid-cols-6">
+        {pressLogos.map((logo) => (
+          <li class="flex h-12 items-center justify-center">
+            <AssetPicture
+              name={logo}
+              alt=""
+              sizes="160px"
+              class="block max-w-[150px]"
+              imgClass="h-auto max-h-10 w-auto mix-blend-multiply opacity-75 grayscale-[0.15]"
+            />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  const filters = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('#proof-grid [data-category]'));
+  const count = document.getElementById('proof-count');
+  const params = new URLSearchParams(window.location.search);
+  const initialFilter = params.get('filter') ?? 'all';
+
+  function applyFilter(filter: string, push = true) {
+    filters.forEach((f) => f.setAttribute('aria-pressed', String(f.dataset.filter === filter)));
+    let visible = 0;
+    cards.forEach((card) => {
+      const show = filter === 'all' || card.dataset.category === filter;
+      card.hidden = !show;
+      if (show) visible++;
+    });
+    if (count) count.textContent = `Showing ${visible} ${visible === 1 ? 'experience' : 'experiences'}`;
+    if (push) history.pushState(null, '', `?filter=${filter}`);
+  }
+
+  // Honor deep-linked filter on load
+  applyFilter(initialFilter, false);
+
+  filters.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.filter ?? 'all';
+      applyFilter(filter);
+    });
+  });
+</script>

@@ -1,0 +1,111 @@
+/* Design Tokens - Auto-generated */
+/* Do not edit directly - modify tokens.json instead */
+
+/* === PRIMITIVES === */
+:root {
+  --primitive-color-void: #031838;
+  --primitive-color-navy: #052b4a;
+  --primitive-color-navy-raised: #0a3a60;
+  --primitive-color-cream: #f7f5f2;
+  --primitive-color-paper: #fffdf9;
+  --primitive-color-ink: #0b1e2d;
+  --primitive-color-muted: #4a5d6b;
+  --primitive-color-starlight: #f6f1e7;
+  --primitive-color-starlight-muted: #b9c9d6;
+  --primitive-color-gold: #e8bc76;
+  --primitive-color-gold-deep: #bf8c34;
+  --primitive-color-gold-ink: #8a5a14;
+  --primitive-color-focus: #2ca2c9;
+  --primitive-color-line-light: #dcd6cc;
+  --primitive-color-line-dark: rgba(232, 188, 118, 0.24);
+  --primitive-space-1: 0.25rem;
+  --primitive-space-2: 0.5rem;
+  --primitive-space-3: 0.75rem;
+  --primitive-space-4: 1rem;
+  --primitive-space-5: 1.25rem;
+  --primitive-space-6: 1.5rem;
+  --primitive-space-8: 2rem;
+  --primitive-space-10: 2.5rem;
+  --primitive-space-12: 3rem;
+  --primitive-space-16: 4rem;
+  --primitive-space-20: 5rem;
+  --primitive-space-24: 6rem;
+  --primitive-fontSize-label: 0.6875rem;
+  --primitive-fontSize-sm: 0.875rem;
+  --primitive-fontSize-base: 1rem;
+  --primitive-fontSize-lg: 1.125rem;
+  --primitive-fontSize-xl: 1.25rem;
+  --primitive-fontSize-h3: clamp(1.35rem, 2vw, 1.75rem);
+  --primitive-fontSize-h2: clamp(2rem, 4vw, 3.25rem);
+  --primitive-fontSize-display: clamp(2.5rem, 5.8vw, 5rem);
+  --primitive-radius-sm: 0.125rem;
+  --primitive-radius-default: 0.25rem;
+  --primitive-radius-lg: 0.5rem;
+  --primitive-radius-full: 9999px;
+  --primitive-shadow-soft: 0 18px 48px -24px rgba(3, 24, 56, 0.18);
+  --primitive-shadow-glow: 0 0 40px -12px rgba(232, 188, 118, 0.35);
+  --primitive-duration-fast: 150ms;
+  --primitive-duration-normal: 220ms;
+  --primitive-duration-slow: 400ms;
+}
+
+/* === SEMANTIC === */
+:root {
+  --surface-bg: #f7f5f2;
+  --surface-fg: #0b1e2d;
+  --surface-card: #fffdf9;
+  --surface-raised: #f7f5f2;
+  --surface-muted: #4a5d6b;
+  --surface-line: #dcd6cc;
+  --accent-text: #8a5a14;
+  --accent-decor: #bf8c34;
+  --accent-contrast: #fffdf9;
+  --accent-ring: #052b4a;
+  --spacing-gutter: 1.5rem;
+  --spacing-section: clamp(4rem, 9vw, 8rem);
+  --spacing-page: 80rem;
+  --radius-card: 0.5rem;
+  --shadow-card: 0 18px 48px -24px rgba(3, 24, 56, 0.18);
+}
+
+/* === COMPONENTS === */
+:root {
+  --button-bg: #0b1e2d;
+  --button-fg: #fffdf9;
+  --button-hover-bg: #052b4a;
+  --button-accent-bg: #e8bc76;
+  --button-accent-fg: #031838;
+  --button-accent-hover-bg: #bf8c34;
+  --button-min-height: 3rem;
+  --button-padding-x: 1.5rem;
+  --button-radius: 0.25rem;
+  --card-bg: #fffdf9;
+  --card-border: #dcd6cc;
+  --card-padding: 1.5rem;
+  --card-radius: 0.5rem;
+  --input-bg: #fffdf9;
+  --input-border: #dcd6cc;
+  --input-focus-ring: #052b4a;
+  --input-min-height: 3rem;
+  --input-padding-x: 1rem;
+  --path-bg: rgba(255, 255, 255, 0.04);
+  --path-border: rgba(232, 188, 118, 0.24);
+  --path-active-bg: rgba(232, 188, 118, 0.14);
+  --path-active-border: #e8bc76;
+  --focus-width: 3px;
+  --focus-offset: 3px;
+}
+
+/* === DARK MODE === */
+.dark {
+  --surface-bg: #031838;
+  --surface-fg: #f6f1e7;
+  --surface-card: #052b4a;
+  --surface-raised: #0a3a60;
+  --surface-muted: #b9c9d6;
+  --surface-line: rgba(232, 188, 118, 0.24);
+  --accent-text: #e8bc76;
+  --accent-decor: #e8bc76;
+  --accent-contrast: #031838;
+  --accent-ring: #e8bc76;
+}
